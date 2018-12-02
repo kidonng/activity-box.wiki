@@ -22,7 +22,7 @@
 ```
 ```json
 {
-    "status": false,
+    "success": false,
     "message": "具体错误原因（如用户名重复）"
 }
 ```
@@ -47,7 +47,7 @@
 ```
 ```json
 {
-    "status": false,
+    "success": false,
     "message": "具体错误原因（如用户名不存在）"
 }
 ```
