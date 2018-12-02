@@ -60,10 +60,21 @@
 
 ## 搜索
 
-在标题及活动详情里搜索
-
-- URL: `/api/search`
-- Method: `GET`
-- Name: `keyword`
-- Value: 搜素关键词
-- Response: 搜索结果（为空则返回空）
+- 地址: `/search`
+- 方法: `GET`
+- 请求：（请参见路由）
+- 响应:（无匹配结果则返回空数组）
+```json
+[
+    {
+        "id": 1,
+        "title": "活动标题",
+        "description": "活动描述"
+    },
+    {
+        "id": 2,
+        "title": "活动标题",
+        "description": "活动描述"
+    }
+]
+```
