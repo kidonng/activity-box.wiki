@@ -1,11 +1,11 @@
-_ 数据交换格式均为 JSON。
+- 数据交换格式均为 JSON。
 - 进行部分操作（如修改、删除）时请求头会带上 token，注意验证权限（如防止发布者修改其他发布者发布的活动）。
 
 ## 注册
 
-- 地址：`/register`
+- 地址：`/user/register`
 - 方法: `POST`
-- 请求数据:
+- 请求:
 ```json
 {
     "username": "用户名",
@@ -14,7 +14,7 @@ _ 数据交换格式均为 JSON。
     "groupname": "组织名/商家名"
 }
 ```
-- 返回数据:
+- 响应:
 ```json
 {
     "success": true
@@ -26,30 +26,37 @@ _ 数据交换格式均为 JSON。
     "message": "具体错误原因（如用户名重复）"
 }
 ```
+
 ## 登录
 
-- URL: `/login`
-- Method: `POST`
-- Data:
-    - username: 用户名
-    - password: 密码 (SHA1 加密)
-- Response:
-    - status: 成功(`0`)/错误(`1`)
-    - message: 可能的错误信息
-        - `用户名不存在`
-        - `密码错误`
+- 地址：`/user/login`
+- 方法：`POST`
+- 请求：
+```json
+{
+    "username": "用户名",
+    "password": "密码 (已在前端用 SHA1 加密，直接对比数据库)"
+}
+```
+- 响应:
+```json
+{
+    "success": true,
+    "token": "可用来验证用户身份的 token，注意要保存到该用户的数据中"
+}
+```
+```json
+{
+    "status": false,
+    "message": "具体错误原因（如用户名不存在）"
+}
+```
 
-## 注销
+## 注销账户
 
-- URL: `/api/user/delete`
-- Method: `POST`
-- Data:
-    - username: 用户名
-    - password: 密码 (SHA1 加密)
-- Response:
-    - status: 成功(`0`)/错误(`1`)
-    - message: 可能的错误信息
-        - `密码错误`
+- 地址: `/user/delete`
+- 方法: `DELETE`
+- 前端会进行与 GitHub 注销一致的验证逻辑，后端只需在收到请求后删除对应用户及其发布的活动等信息即可。
 
 ## 搜索
 
