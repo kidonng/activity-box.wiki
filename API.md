@@ -1,7 +1,27 @@
+- 参考：[GitHub API](https://api.github.com/)
+
+# 盒事
+## 搜索
+
+- 地址: `/search`
+- 方法: `GET`
+- 请求：请查看**路由**页面
+- 响应: 无匹配结果则返回空数组
+```json
+[
+    {
+        "activity_id": 1,
+		"user_id": 1,
+        "title": "活动标题",
+        "description": "活动描述"
+    },
+    {
+      	"格式": "同上"
+    }
+]
+```
+
 # 用户
-
-- 欲参阅 [GitHub API](https://api.github.com/)
-
 ## 注册
 
 - 地址：`/user/register`
@@ -82,24 +102,3 @@
 - 地址: `/user/delete`
 - 方法: `DELETE`
 - 暂定方案：前端进行与 GitHub 注销一致的验证逻辑，后端在收到请求后删除对应用户及其发布的活动等信息即可。
-
-# 页面
-## 搜索
-
-- 地址: `/search`
-- 方法: `GET`
-- 请求：请查看**路由**页面
-- 响应: 无匹配结果则返回空数组
-```json
-[
-    {
-        "activity_id": 1,
-		"user_id": 1,
-        "title": "活动标题",
-        "description": "活动描述"
-    },
-    {
-      	"格式": "同上"
-    }
-]
-```
