@@ -11,7 +11,7 @@
 [
     {
         "activity_id": 1,
-		"user_id": 1,
+	"user_id": 1,
         "title": "活动标题",
         "description": "活动描述"
     },
@@ -31,18 +31,18 @@
 {
     "phone": "手机号",
     "password": "密码 (已在前端用 SHA1 加密，请先直接存入数据库)",
-	"nickname": "昵称",
+    "nickname": "昵称",
     "realname": "真实姓名（可选）",
     "groupname": "组织名/商家名（可选）",
-	"qq": "QQ 号（可选）",
-	"wechat": "微信号（可选）"
+    "qq": "QQ 号（可选）",
+    "wechat": "微信号（可选）"
 }
 ```
 - 响应:
 ```json
 {
     "success": true,
-	"token": "请直接返回 token，让用户可直接登录"
+    "token": "请直接返回 token，让用户可直接登录"
 }
 ```
 ```json
@@ -87,7 +87,7 @@
 - 响应:
 ```json
 {
-    "success": true,
+    "success": true
 }
 ```
 ```json
