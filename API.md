@@ -11,7 +11,7 @@
 [
     {
         "activity_id": 1,
-	"user_id": 1,
+		"user_id": 1,
         "title": "活动标题",
         "description": "活动描述"
     },
@@ -30,8 +30,7 @@
 ```json
 {
     "phone": "手机号",
-    "password": "密码 (已在前端用 SHA1 加密，请先直接存入数据库)",
-    "confirm": "确认密码(后端在密码和确认密码不相同时会抛出false)",
+    "password": "密码 (已在前端确认过密码并用 SHA1 加密，请直接存入数据库，后续加密等迭代)",
     "nickname": "昵称",
     "realname": "真实姓名（可选）",
     "groupname": "组织名/商家名（可选）",
