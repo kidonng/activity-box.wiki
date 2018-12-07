@@ -42,7 +42,7 @@
 ```json
 {
     "success": true,
-    "token":   "token(一串非常长的字符串。分为两段，由"&"隔开。)"
+    "token":   "token(一串非常长的字符串。分为两段，由&隔开。)"
 }
 ```
 ```json
