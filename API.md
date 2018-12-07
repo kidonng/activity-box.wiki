@@ -42,7 +42,7 @@
 ```json
 {
     "success": true,
-    "token": "请直接返回 token，让用户可直接登录"
+    "token":   "token(一串非常长的字符串。分为两段，由"&"隔开。)"
 }
 ```
 ```json
@@ -67,13 +67,13 @@
 ```json
 {
     "success": true,
-    "token": "可用于验证用户身份的 token，需要有失效时间"
+    "token": "目前时效性一天。"
 }
 ```
 ```json
 {
     "success": false,
-    "message": "错误信息（如手机号不存在）"
+    "message": "错误信息（如手机号不存在；token过期返回重新登录）"
 }
 ```
 
