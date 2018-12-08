@@ -93,7 +93,10 @@
 
 - 地址：`/user/edit`
 - 方法：`POST`
-- 请求：同注册，但所有项均为可选。
+- 请求： 同注册，所有信息可选
+        "headers":{
+	           "Authorization": "token(这里利用token做身份验证，同时以token作为参考量在数据库中定位用户)"
+	          }
 - 响应:
 ```json
 {
