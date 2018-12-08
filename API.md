@@ -1,27 +1,66 @@
-- 参考：[GitHub API](https://api.github.com/)
+- 响应头 Content-Type: application/json，再出错乱棍打死。
+- 所有 ID 的返回类型为数值。
+- 所有出错信息请在名为 `message` 的字段里返回，服务是问题一律归为“操作失败”。
 
-# 盒事
-## 搜索
+## 获取活动详情
 
-- 地址: `/search`
-- 方法: `GET`
-- 请求：请查看**路由**页面
-- 响应: 无匹配结果则返回空数组
+- 地址 `/activity/活动 ID`
+- 方法  `GET`
+- 响应
+```json
+ {
+　"user": "用户 ID",
+　"name": "活动名",
+　"place": "活动地点",
+　"descrption": "活动详情",
+　"images": [
+　　'/image1.jpg',
+　　'/image2.jpg',
+　　'...'
+　]
+}
+```
+
+## 搜索活动
+
+- 地址 `/search/activity`
+- 方法  `GET`
+- 请求
+　- `/search/activity?keyword=关键词`
+　- `/search/activity?place=地区范围`
+　- `/search/activity?keyword=关键词&place=地区范围`
+- 响应 （无匹配结果返回空数组）
 ```json
 [
     {
-        "activity_id": 1,
-        "user_id": 1,
-        "title": "活动标题",
-        "description": "活动描述"
+        "activity_id": "活动 ID",
+        "user_id": "用户 ID"
     },
-    {
-      	"格式": "同上"
-    }
+　{
+　　"...": "..."
+　}
 ]
 ```
 
-# 个人
+## 获取用户详情
+
+- 地址 `/user/info/用户 ID`
+- 方法  `GET`
+- 请求 会附加名为 `Authorization`，值为 Token 的请求头（以下所有需要验证的请求与此相同），如无该请求头或 **Token 不等于欲获取详情用户的 Token** 则**不要返回真实姓名和手机号**。
+- 响应
+```json
+ {
+　"nickname": "昵称",
+　"realname": "真实姓名",
+　"groupname": "组织名",
+　"phone": "手机号",
+　"avatar": "头像地址",
+　"qq": "QQ",
+　"wechat": "微信",
+　"verified": "是否经过验证（返回类型：布尔值）"
+}
+```
+
 ## 注册
 
 - 地址：`/user/register`
@@ -30,7 +69,7 @@
 ```json
 {
     "phone": "手机号",
-    "password": "密码 (已在前端确认过密码并用 SHA1 加密，请直接存入数据库，后续加密等迭代)",
+    "password": "密码 (SHA1 加密)",
     "nickname": "昵称",
     "realname": "真实姓名（可选）",
     "groupname": "组织名（可选）",
@@ -42,13 +81,13 @@
 ```json
 {
     "success": true,
-    "token":   "token(一串非常长的字符串。分为两段，由&隔开。)"
+　"id": "新用户 ID",
+    "token":   "以 '&' 隔开的含时间戳的 Token（用于直接登录）"
 }
 ```
 ```json
 {
-    "success": false,
-    "message": "错误信息（如唯一性信息重复）"
+    "success": false
 }
 ```
 
@@ -60,40 +99,30 @@
 ```json
 {
     "phone": "手机号",
-    "password": "密码 (已在前端用 SHA1 加密，请直接对比数据库)",
-    "headers": {
-	        "Authorization": "token"
-	       }
+    "password": "密码 (SHA1 加密)"
 }
 ```
 - 响应:
 ```json
 {
     "success": true,
-    "token":   "token"
+　"id": "登录用户的 ID",
+    "token":   "Token"
 }
 ```
 ```json
 {
-    "success": false,
-    "message": "手机号不存在"
-}
-```
-```json
-{
-    "success": false,
-    "token":   "token(重新生成的一个token)",
-    "message": "请重新登录"
+    "success": false
 }
 ```
 
-## 修改信息
+## 修改用户信息
 
-真实姓名和组织名一经验证无法修改。
+若用户已验证，无论是否存在都忽略`realname`和`groupname`。
 
-- 地址：`/user/edit`
+- 地址：`/user/edit/用户 ID`
 - 方法：`POST`
-- 请求： 同注册，所有信息可选,在请求头中带上token
+- 请求： （同注册）
 - 响应:
 ```json
 {
@@ -102,13 +131,12 @@
 ```
 ```json
 {
-    "success": false,
-    "message": "错误信息"
+    "success": false
 }
 ```
 
-## 注销账户
+## 删除账号
 
 - 地址: `/user/delete`
 - 方法: `DELETE`
-- 暂定方案：前端进行与 GitHub 注销一致的验证逻辑，后端在收到请求后删除对应用户及其发布的活动等信息即可。
+- （待定）
