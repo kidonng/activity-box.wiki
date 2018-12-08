@@ -67,15 +67,16 @@
 ```json
 {
     "success": true,
-    "token": "目前时效性一天。"
+    "token":   "token"
 }
 ```
 ```json
 {
     "success": false,
-    "message": "错误信息（如手机号不存在；token过期返回重新登录）"
+    "message": "手机号不存在"
 }
 ```
+
 
 ## 修改信息
 
