@@ -1,6 +1,6 @@
-- 响应头 Content-Type: application/json，再出错乱棍打死。
+- 响应头 `Content-Type: application/json`。
 - 所有 ID 的返回类型为数值。
-- 所有出错信息请在名为 `message` 的字段里返回，服务是问题一律归为“操作失败”。
+- 所有出错信息请在名为 `message` 的字段里返回，服务器问题一律归为“操作失败”。
 
 ## 获取活动详情
 
