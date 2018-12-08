@@ -76,7 +76,13 @@
     "message": "手机号不存在"
 }
 ```
-
+```json
+{
+    "success": false,
+    "token":   "token(重新生成的一个token)"
+    "message": "请重新登录"
+}
+```
 
 ## 修改信息
 
