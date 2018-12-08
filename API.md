@@ -80,7 +80,7 @@
 {
     "success": false,
     "token":   "token(重新生成的一个token)"
-    "message": "请重新登录"
+    "message":"请重新登录"
 }
 ```
 
