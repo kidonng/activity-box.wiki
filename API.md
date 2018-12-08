@@ -60,7 +60,10 @@
 ```json
 {
     "phone": "手机号",
-    "password": "密码 (已在前端用 SHA1 加密，请直接对比数据库)"
+    "password": "密码 (已在前端用 SHA1 加密，请直接对比数据库)"，
+    "headers": {
+	        "Authorization": token
+	       }
 }
 ```
 - 响应:
