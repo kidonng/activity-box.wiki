@@ -9,8 +9,8 @@
 - 请求
 ```json
 {
-　"user": "用户 ID",
-　"tittle": "活动名",
+　"user_id": "发布活动的用户 ID",
+　"title": "活动名",
 　"place": "活动地点",
   "time":"发布时间",
 　"descrption": "活动详情",
@@ -51,8 +51,8 @@
 ```json
 [
     {
-        "tittle": "活动名 ",
-        "user": "用户 ID"
+        "title": "活动名 ",
+        "user_id": "发布活动的用户 ID"
     },
 　{
 　　"...": "..."
