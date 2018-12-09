@@ -9,6 +9,7 @@
 - 请求
 ```json
 {
+  同活动 获取
 }
 ```
 - 响应
@@ -25,9 +26,9 @@
 ```json
 {
 　"user": "用户 ID",
-　"name": "活动名",
+　"tittle": "活动名",
 　"place": "活动地点",
-  "时间":"发布时间",
+  "time":"发布时间",
 　"descrption": "活动详情",
 　"images": [
 　　'/image1.jpg',
@@ -49,8 +50,8 @@
 ```json
 [
     {
-        "activity_id": "活动 ID",
-        "user_id": "用户 ID"
+        "tittle": "活动名 ",
+        "user": "用户 ID"
     },
 　{
 　　"...": "..."
