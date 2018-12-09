@@ -70,7 +70,7 @@
  {
 　"nickname": "昵称",
 　"realname": "真实姓名",
-　"groupname": "组织名",
+　"group": "组织名",
 　"phone": "手机号",
 　"avatar": "头像地址",
 　"verified": "是否经过验证（返回类型：布尔值）"
