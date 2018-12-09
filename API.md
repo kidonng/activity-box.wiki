@@ -97,7 +97,6 @@
 ```json
 {
     "success": true,
-　"id": "新用户 ID",
     "token":   "以 '&' 隔开的含时间戳的 Token（用于直接登录）"
 }
 ```
