@@ -4,25 +4,9 @@
 - 涉及到手机号的先当用户名处理。
 
 ## 发布活动
-- 地址 
-- 方法 `GET`
+- 地址 `/activity/publish`
+- 方法 `POST`
 - 请求
-```json
-{
-  "同活动 获取"
-}
-```
-- 响应
-```json
-{
-"messege":"发布成功（之类的话）“
-}
-```
-## 获取活动详情
-
-- 地址 `/activity/活动 ID`
-- 方法  `GET`
-- 响应
 ```json
 {
 　"user": "用户 ID",
@@ -37,6 +21,23 @@
 　]
 }
 ```
+- 响应
+```json
+{
+    "success": true,
+    "activity_id": "发布的活动 ID"
+}
+```
+```json
+{
+    "success": false
+}
+```
+## 获取活动详情
+
+- 地址 `/activity/活动 ID`
+- 方法  `GET`
+- 响应 （同发布活动）
 
 ## 搜索活动
 
