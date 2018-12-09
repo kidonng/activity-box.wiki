@@ -27,7 +27,7 @@
 　"user": "用户 ID",
 　"name": "活动名",
 　"place": "活动地点",
-  "时间"："发布时间"，
+  "时间":"发布时间",
 　"descrption": "活动详情",
 　"images": [
 　　'/image1.jpg',
