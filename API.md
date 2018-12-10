@@ -38,7 +38,24 @@
 - 地址 `/activity/活动 ID`
 - 方法  `GET`
 - 响应 （同发布活动）
-
+##重新编辑活动
+- 地址 `/remake/activity
+- 方法 `PUT`
+- 请求
+   ```json
+     {
+       "user_id": "修改者ID“，
+       ”description":"修改“，
+     }```
+- 响应
+   ```json
+     { 
+       "success":"true",
+      }
+     {
+       "success":"false",
+      }```
+  - ` 
 ## 搜索活动
 
 - 地址 `/search/activity/<keyword>`
