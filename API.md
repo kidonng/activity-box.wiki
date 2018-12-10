@@ -38,6 +38,7 @@
 - 地址 `/activity/活动 ID`
 - 方法  `GET`
 - 响应 （同发布活动）
+
 ##重新编辑活动
 - 地址 `/remake/activity
 - 方法 `PUT`
