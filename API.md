@@ -41,7 +41,7 @@
 
 ## 搜索活动
 
-- 地址 `/search/activity`
+- 地址 `/search/activity/<keyword>`
 - 方法  `GET`
 - 请求
 　- `/search/activity?keyword=关键词`
