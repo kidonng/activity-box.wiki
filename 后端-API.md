@@ -50,11 +50,11 @@
 	- `/api/activity?keyword=关键词`
 	- `/api/activity?place=地区范围`
 	- `/api/activity?keyword=关键词&place=地区范围`
-- 响应 （无匹配结果返回空数组）
+- 响应
 ```json
 [
 	{
-		"同发布": "..."
+		"同发布": "无匹配结果返回空数组"
 	},
 	{
 		"...": "..."
