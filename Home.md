@@ -1,3 +1,15 @@
 # 2018 Hack Week 开发文档
 
-文档使用 Markdown 编写，请前后端人员务必根据实际实现及时更新文档。
+## 前端技术栈
+
+### 框架
+- Vue
+- Vue Router
+- Vuex
+- Vuetify
+
+### 开发
+
+- Node.js/Vue CLI
+- Yarn
+- Travis CI
