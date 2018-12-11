@@ -1,8 +1,6 @@
-- [参考文章](http://www.ruanyifeng.com/blog/2014/05/restful_api.html)（必读）
-- 会附带名为 `Authorization`，值为 Token 的请求头（以下所有需要验证的请求与此相同）
-- ID 的类型均为数值。
-- 所有出错信息请在名为 `message` 的字段里返回，遇服务器/数据库问题则值为“操作失败”，以下内容仅为示例。
-- **请勿随意修改请求地址。**
+- [参考文章](http://www.ruanyifeng.com/blog/2014/05/restful_api.html)
+- 需要验证的操作会附带名为 `Authorization`，值为 Token 的请求头。
+- 错误信息均在 `message` 字段中返回。
 
 ## 活动 `/api/activity`
 
