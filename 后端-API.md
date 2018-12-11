@@ -167,7 +167,7 @@
 - 响应
 ```json
 {
-	"username:: "用户名",
+	"username": "用户名",
 	"nickname": "昵称",
 	"realname": "真实姓名",
 	"groupname": "组织名",
