@@ -1,13 +1,13 @@
 - [参考文章](http://www.ruanyifeng.com/blog/2014/05/restful_api.html)
 - 需要验证的操作会附带名为 `Authorization`，值为 Token 的请求头。
-- 错误信息均在 `message` 字段中返回。
+- 错误信息均在响应的 `message` 字段中返回。
 
 ## 活动 `/api/activity`
 
 ### 发布
 
 - 方法 `POST`
-- 请求
+- 请求 **需要验证**
 ```json
 {
 	"user_id": "发布活动的用户 ID",
@@ -65,7 +65,7 @@
 ### 编辑
 
 - 方法 `PUT`
-- 请求
+- 请求 **需要验证**
 ```json
 {
 	"user_id": "执行修改的用户 ID",
@@ -89,7 +89,7 @@
 ### 删除
 
 - 方法 `DELETE`
-- 请求 `/api/activity?id=活动 ID`
+- 请求 `/api/activity?id=活动 ID` **需要验证**
 - 响应
 ```json
 {
@@ -162,7 +162,7 @@
 ### 查询
 
 - 方法  `GET`
-- 请求 `/api/user?id=用户 ID`（**Token 不等于欲获取详情用户的 Token 则不返回真实姓名**。）
+- 请求 `/api/user?id=用户 ID` **如果请求附带的 Token 与查询用户的 Token 不同则不返回真实姓名**
 - 响应
 ```json
 {
@@ -180,7 +180,7 @@
 若用户已经过验证，无条件忽略请求中的`realname`和`groupname`字段。
 
 - 方法 `PUT`
-- 请求  （同注册）
+- 请求  （同注册） **需要验证**
 - 响应
 ```json
 {
