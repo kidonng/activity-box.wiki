@@ -114,13 +114,11 @@
 - 请求
 ```json
 {
-	"phone": "手机号",
+	"username": "用户名",
 	"password": "密码 (SHA1 加密)",
 	"nickname": "昵称",
 	"realname": "真实姓名（可选）",
-	"groupname": "组织名（可选）",
-	"qq": "QQ 号（可选）",
-	"wechat": "微信号（可选）"
+	"groupname": "组织名（可选）"
 }
 ```
 - 响应
@@ -145,7 +143,7 @@
 - 请求
 ```json
 {
-	"phone": "手机号",
+	"username": "用户名",
 	"password": "密码 (SHA1 加密)"
 }
 ```
@@ -167,16 +165,16 @@
 ### 查询
 
 - 方法  `GET`
-- 请求 `/api/user?id=用户 ID`（会附带名为 `Authorization`，值为 Token 的请求头（以下所有需要验证的请求与此相同），如无该请求头或 **Token 不等于欲获取详情用户的 Token** 则**不要返回真实姓名和手机号**。）
+- 请求 `/api/user?id=用户 ID`（会附带名为 `Authorization`，值为 Token 的请求头（以下所有需要验证的请求与此相同），如无该请求头或 **Token 不等于欲获取详情用户的 Token** 则**不要返回真实姓名和用户名**。）
 - 响应
 ```json
 {
-	"nickname": "昵称",
-	"realname": "真实姓名",
-	"group": "组织名",
-	"phone": "手机号",
-	"avatar": "头像地址",
-	"verified": "是否经过验证（返回类型：布尔值）"
+        "username" : "用户名",
+	"nickname" : "昵称",
+	"realname" : "真实姓名",
+	"groupname": "组织名",
+	"avatar"   : "头像地址",
+	"verified" : "是否经过验证（返回类型：布尔值）"
 }
 ```
 
