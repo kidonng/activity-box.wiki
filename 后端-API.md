@@ -10,7 +10,7 @@
 - 请求 **需要验证**
 ```json
 {
-	"id": "发布活动的用户 ID",
+	"name": "发布活动的用户名",
 	"title": "活动名",
 	"category": "分类名",
 	"place": "活动地点",
@@ -68,14 +68,14 @@
 - 请求 **需要验证**
 ```json
 {
-	"user_id": "执行修改的用户 ID",
-	"activity_id": "修改的活动 ID",
+	"username": "执行修改的用户名",
+	"id": "修改的活动 ID",
 	"...": "同发布活动，但所有参数均可选"
 }
 ```
 - 响应
 ```json
-{ 
+{
 	"success": true
 }
 ```
@@ -122,7 +122,7 @@
 ```json
 {
 	"success": true,
-	"token":   "Token，用于直接登录"
+	"token": "Token，用于直接登录"
 }
 ```
 ```json
@@ -148,8 +148,7 @@
 ```json
 {
 	"success": true,
-	"id": "登录用户的 ID",
-	"token":   "Token"
+	"token": "Token"
 }
 ```
 ```json
@@ -162,12 +161,10 @@
 ### 查询
 
 - 方法  `GET`
-- 请求 `/api/user?id=用户 ID` **如果请求附带的 Token 与查询用户的 Token 不同（或为空）则不返回真实姓名**
+- 请求 `/api/user?name=用户名` **如果请求附带的 Token 与查询用户的 Token 不同（或为空）则不返回真实姓名**
 - 响应
 ```json
 {
-	"id": "用户 ID",
-	"username": "用户名",
 	"nickname": "昵称",
 	"realname": "真实姓名",
 	"groupname": "组织名",
@@ -197,7 +194,7 @@
 ### 删除
 
 - 方法 `DELETE`
-- 请求 `/api/user?id=用户 ID` **需要验证**
+- 请求 `/api/user?name=用户名` **需要验证**
 - 响应
 ```json
 {
