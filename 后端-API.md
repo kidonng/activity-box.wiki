@@ -10,11 +10,12 @@
 - 请求 **需要验证**
 ```json
 {
-	"user_id": "发布活动的用户 ID",
+	"id": "发布活动的用户 ID",
 	"title": "活动名",
+	"category": "分类名",
 	"place": "活动地点",
-	"time":"发布时间",
-	"descrption": "活动详情",
+	"time":"发布时间（YY-MM-DD HH:mm）",
+	"descrption": "活动详细描述",
 	"images": [
 		"/image1.jpg",
 		"/image2.jpg",
@@ -22,13 +23,7 @@
 	]
 }
 ```
-- 响应
-```json
-{
-	"success": true,
-	"activity_id": "发布的活动 ID"
-}
-```
+- 响应 （
 ```json
 {
 	"success": false,
@@ -53,8 +48,8 @@
 ```json
 [
 	{
-		"title": "活动标题",
-		"user_id": "发布活动的用户 ID"
+		"id": "发布活动的用户 ID",
+		"title": "活动标题"
 	},
 	{
 		"...": "..."
