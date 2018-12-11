@@ -182,6 +182,7 @@
 ### 删除账号
 
 - 方法 `DELETE`
+- 请求 `/api/user?id=用户 ID`
 - 响应
 ```json
 {
