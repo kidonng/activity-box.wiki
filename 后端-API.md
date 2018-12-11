@@ -161,10 +161,13 @@
 ### 查询
 
 - 方法  `GET`
-- 请求 `/api/user?name=用户名` **如果请求附带的 Token 与查询用户的 Token 不同（或为空）则不返回真实姓名**
+- 请求
+	- `/api/user` **返回请求附带的 Token 对应的用户信息**
+	- `/api/user?name=用户名` **不返回用户名和真实姓名**
 - 响应
 ```json
 {
+	"username:: "用户名",
 	"nickname": "昵称",
 	"realname": "真实姓名",
 	"groupname": "组织名",
