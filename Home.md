@@ -13,3 +13,16 @@
 - Node.js/Vue CLI
 - Yarn
 - Travis CI
+
+## 后端技术栈
+
+### 服务端
+
+- PHP
+- Python/Flask
+- MySQL
+- Apache
+
+### 其他
+
+- Let's Encrypt SSL
