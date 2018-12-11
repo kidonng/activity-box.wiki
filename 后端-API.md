@@ -23,7 +23,13 @@
 	]
 }
 ```
-- 响应 （
+- 响应
+```json
+{
+	"success": true,
+	"activity_id": "发布的活动 ID"
+}
+```
 ```json
 {
 	"success": false,
