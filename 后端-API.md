@@ -41,7 +41,27 @@
 
 - 方法 `GET`
 - 请求 `/api/activity?id=活动id`
-- 响应 （同发布活动）
+- 响应 （参照发布活动）
+
+### 搜索
+
+- 方法  `GET`
+- 请求
+	- `/api/activity?keyword=关键词`
+	- `/api/activity?place=地区范围`
+	- `/api/activity?keyword=关键词&place=地区范围`
+- 响应 （无匹配结果返回空数组）
+```json
+[
+	{
+		"title": "活动标题",
+		"user_id": "发布活动的用户 ID"
+	},
+	{
+		"...": "..."
+	}
+]
+```
 
 ### 编辑
 
@@ -67,43 +87,26 @@
 }
 ```
 
-### 搜索
+### 删除
 
-- 方法  `GET`
-- 请求
-	- `/api/activity?keyword=关键词`
-	- `/api/activity?place=地区范围`
-	- `/api/activity?keyword=关键词&place=地区范围`
-- 响应 （无匹配结果返回空数组）
-```json
-[
-	{
-		"title": "活动标题",
-		"user_id": "发布活动的用户 ID"
-	},
-	{
-		"...": "..."
-	}
-]
-```
+（需要进一步安全措施）
 
-## 用户 `/api/user`
-
-### 查询
-
-- 方法  `GET`
-- 请求 `/api/user?id=用户 ID`（会附带名为 `Authorization`，值为 Token 的请求头（以下所有需要验证的请求与此相同），如无该请求头或 **Token 不等于欲获取详情用户的 Token** 则**不要返回真实姓名和手机号**。）
+- 方法 `DELETE`
+- 请求 `/api/activity?id=活动 ID`
 - 响应
 ```json
 {
-	"nickname": "昵称",
-	"realname": "真实姓名",
-	"group": "组织名",
-	"phone": "手机号",
-	"avatar": "头像地址",
-	"verified": "是否经过验证（返回类型：布尔值）"
+	"success": true
 }
 ```
+```json
+{
+	"success": false,
+	"message": "操作失败"
+}
+```
+
+## 用户 `/api/user`
 
 ### 注册
 
@@ -158,6 +161,22 @@
 {
 	"success": false,
 	"message": "登陆失败"
+}
+```
+
+### 查询
+
+- 方法  `GET`
+- 请求 `/api/user?id=用户 ID`（会附带名为 `Authorization`，值为 Token 的请求头（以下所有需要验证的请求与此相同），如无该请求头或 **Token 不等于欲获取详情用户的 Token** 则**不要返回真实姓名和手机号**。）
+- 响应
+```json
+{
+	"nickname": "昵称",
+	"realname": "真实姓名",
+	"group": "组织名",
+	"phone": "手机号",
+	"avatar": "头像地址",
+	"verified": "是否经过验证（返回类型：布尔值）"
 }
 ```
 
