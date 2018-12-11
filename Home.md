@@ -2,11 +2,15 @@
 
 ## 前端技术栈
 
-### 框架
+### 框架/第三方库
+
 - Vue
-- Vue Router
-- Vuex
-- Vuetify
+	- Vue Router
+	- Vuex
+	- Vuetify
+- axios
+- jsSHA
+- Stylus
 
 ### 开发
 
@@ -16,13 +20,14 @@
 
 ## 后端技术栈
 
-### 服务端
+### 软件
 
+- Apache
 - PHP
 - Python/Flask
 - MySQL
-- Apache
 
 ### 其他
 
 - Let's Encrypt SSL
+- ~~辣鸡腾讯云~~
