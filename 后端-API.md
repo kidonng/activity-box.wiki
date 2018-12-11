@@ -166,12 +166,13 @@
 - 响应
 ```json
 {
-	"username" : "用户名",
-	"nickname" : "昵称",
-	"realname" : "真实姓名",
+	"id": "用户 ID",
+	"username": "用户名",
+	"nickname": "昵称",
+	"realname": "真实姓名",
 	"groupname": "组织名",
-	"avatar"   : "头像地址",
-	"verified" : "是否经过验证（返回类型：布尔值）"
+	"avatar": "头像地址",
+	"verified": "是否经过验证（返回类型：布尔值）"
 }
 ```
 
