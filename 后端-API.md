@@ -1,5 +1,6 @@
 - [参考文章](http://www.ruanyifeng.com/blog/2014/05/restful_api.html)（必读）
-- 所有 ID 的返回类型为数值。
+- 会附带名为 `Authorization`，值为 Token 的请求头（以下所有需要验证的请求与此相同）
+- ID 的类型均为数值。
 - 所有出错信息请在名为 `message` 的字段里返回，遇服务器/数据库问题则值为“操作失败”，以下内容仅为示例。
 - **请勿随意修改请求地址。**
 
@@ -163,11 +164,11 @@
 ### 查询
 
 - 方法  `GET`
-- 请求 `/api/user?id=用户 ID`（会附带名为 `Authorization`，值为 Token 的请求头（以下所有需要验证的请求与此相同），如无该请求头或 **Token 不等于欲获取详情用户的 Token 则不返回真实姓名**。）
+- 请求 `/api/user?id=用户 ID`（**Token 不等于欲获取详情用户的 Token 则不返回真实姓名**。）
 - 响应
 ```json
 {
-        "username" : "用户名",
+	"username" : "用户名",
 	"nickname" : "昵称",
 	"realname" : "真实姓名",
 	"groupname": "组织名",
