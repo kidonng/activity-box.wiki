@@ -115,7 +115,8 @@
 	"password": "密码 (SHA1 加密)",
 	"nickname": "昵称",
 	"realname": "真实姓名（可选）",
-	"groupname": "组织名（可选）"
+	"groupname": "组织名（可选）",
+	"bio": "简介（可选）"
 }
 ```
 - 响应
@@ -171,7 +172,8 @@
 	"nickname": "昵称",
 	"realname": "真实姓名",
 	"groupname": "组织名",
-	"avatar": "头像地址",
+	"bio": "简介",
+	"avatar": "头像",
 	"verified": "是否经过验证（返回类型：布尔值）"
 }
 ```
