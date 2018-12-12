@@ -70,7 +70,7 @@
 {
 	"username": "执行修改的用户名",
 	"id": "修改的活动 ID",
-	"...": "同发布活动，但所有参数均可选"
+	"...": "同发布，但所有参数均为可选"
 }
 ```
 - 响应
@@ -123,7 +123,6 @@
 ```json
 {
 	"success": true,
-        "id":"user_id",
 	"token": "Token，用于直接登录"
 }
 ```
@@ -150,7 +149,6 @@
 ```json
 {
 	"success": true,
-        "id":"user_id",
 	"token": "Token"
 }
 ```
@@ -167,9 +165,10 @@
 - 请求
 	- `/api/user` **返回请求附带的 Token 对应的用户信息**
 	- `/api/user?name=用户名` **不返回用户名和真实姓名**
-- 响应(当用户不存在时,响应"success":false,"message":"用户不存在")
+- 响应
 ```json
 {
+	"success": true,
 	"username": "用户名",
 	"nickname": "昵称",
 	"realname": "真实姓名",
@@ -179,17 +178,22 @@
 	"verified": "是否经过验证（返回类型：布尔值）"
 }
 ```
+```json
+{
+	"success": false,
+	"message": "用户不存在"
+}
+```
 
 ### 修改
 
 - 方法 `PUT`
-- 请求  （同注册,但不允许修改username） **需要验证，若用户已经过验证，无条件忽略`realname`和`groupname`字段。
+- 请求  （同注册，但无 `username` 字段） **需要验证；若用户已经过实名验证，无条件忽略`realname`和`groupname`字段。
 **
 - 响应
 ```json
 {
 	"success": true
-        "token": "token"
 }
 ```
 ```json
