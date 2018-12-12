@@ -189,7 +189,7 @@
 ```json
 {
 	"success": true
-        "token":"token"
+        "token": "token"
 }
 ```
 ```json
