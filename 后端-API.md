@@ -167,7 +167,7 @@
 - 请求
 	- `/api/user` **返回请求附带的 Token 对应的用户信息**
 	- `/api/user?name=用户名` **不返回用户名和真实姓名**
-- 响应
+- 响应(当用户不存在时,响应"success":false,"message":"用户不存在")
 ```json
 {
 	"username": "用户名",
