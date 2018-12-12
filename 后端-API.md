@@ -123,6 +123,7 @@
 ```json
 {
 	"success": true,
+        "id":user_id,
 	"token": "Token，用于直接登录"
 }
 ```
@@ -149,6 +150,7 @@
 ```json
 {
 	"success": true,
+        "id":user_id,
 	"token": "Token"
 }
 ```
