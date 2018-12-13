@@ -188,8 +188,14 @@
 ### 修改
 
 - 方法 `PUT`
-- 请求  （同注册，但无 `username` 字段） **需要验证；若用户已经过实名验证，无条件忽略`realname`和`groupname`字段。
-**
+- 请求 **需要验证；若用户已经过实名验证，无条件忽略`realname`和`groupname`字段。**
+```json
+{
+	"password": "密码 (SHA1 加密)",
+	"nickname": "昵称",
+	"groupname": "组织名",
+	"bio": "简介"
+}
 - 响应
 ```json
 {
