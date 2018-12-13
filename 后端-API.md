@@ -27,7 +27,7 @@
 ```json
 {
 	"success": true,
-	"activity_id": "发布的活动 ID"
+	"id": "发布的活动 ID"
 }
 ```
 ```json
