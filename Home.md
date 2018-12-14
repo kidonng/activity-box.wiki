@@ -2,7 +2,7 @@
 
 ## 前端技术栈
 
-### 框架/第三方库
+### 库
 
 - Vue
 	- Vue Router
@@ -10,12 +10,12 @@
 	- Vuetify
 - axios
 - jsSHA
-- Stylus
 
 ### 开发
 
-- Node.js/Vue CLI
-- Yarn
+- Node.js/Yarn
+- Vue CLI/Webpack
+- Stylus
 - Travis CI
 
 ## 后端技术栈
