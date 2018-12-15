@@ -1,5 +1,5 @@
 - 需要验证的操作会附带名为 `Authorization`，值为 Token 的请求头，需对比是否与执行操作的用户相符。
-- 错误信息均在响应的 `message` 字段中返回。
+- 错误信息均在响应的 `message` 字段中返回，以下错误信息中的内容均为示例。
 
 ## 活动 `/api/activity`
 
@@ -32,28 +32,28 @@
 ```json
 {
 	"success": false,
-	"message": "修改失败"
+	"message": "发布失败"
 }
 ```
 
 ### 查询
 
 - 方法 `GET`
-- 请求 `/api/activity?id=活动id`
-- 响应 （参照发布活动）
+- 请求 `/api/activity?id=活动 ID`
+- 响应 （参照**发布**的请求）
 
 ### 搜索
 
 - 方法  `GET`
 - 请求
 	- `/api/activity?keyword=关键词`
-	- `/api/activity?place=地区范围`
-	- `/api/activity?keyword=关键词&place=地区范围`
+	- `/api/activity?place=地点`
+	- `/api/activity?keyword=关键词&place=地点`
 - 响应
 ```json
 [
 	{
-		"同发布": "无匹配结果返回空数组"
+		"参照 发布 的请求": "无匹配结果则返回空数组"
 	},
 	{
 		"...": "..."
@@ -69,7 +69,7 @@
 {
 	"username": "执行修改的用户名",
 	"id": "修改的活动 ID",
-	"...": "同发布，但所有参数均为可选"
+	"其他": "参照 发布 的请求"
 }
 ```
 - 响应
@@ -98,7 +98,7 @@
 ```json
 {
 	"success": false,
-	"message": "操作失败"
+	"message": "删除失败"
 }
 ```
 
@@ -122,19 +122,19 @@
 ```json
 {
 	"success": true,
-	"token": "Token，用于直接登录"
+	"token": "注册后可直接登录"
 }
 ```
 ```json
 {
 	"success": false,
-	"message": "注册失败"
+	"message": "用户名已存在"
 }
 ```
 
 ### 登录
 
-如果请求只提供了下列两项数据则为登录，否则为注册。
+如果 `POST` 请求中只提供了用户名和密码则为登录。
 
 - 方法 `POST`
 - 请求
@@ -148,13 +148,13 @@
 ```json
 {
 	"success": true,
-	"token": "Token"
+	"token": "..."
 }
 ```
 ```json
 {
 	"success": false,
-	"message": "登陆失败"
+	"message": "密码错误"
 }
 ```
 
@@ -162,19 +162,15 @@
 
 - 方法  `GET`
 - 请求
-	- `/api/user` **返回请求附带的 Token 对应的用户信息**
-	- `/api/user?name=用户名` **不返回用户名和真实姓名**
+	- `/api/user` **返回 Token 对应的用户信息**
+	- `/api/user?name=用户名` **不返回真实姓名**
 - 响应
 ```json
 {
 	"success": true,
-	"username": "用户名",
-	"nickname": "昵称",
-	"realname": "真实姓名",
-	"groupname": "组织名",
-	"bio": "简介",
-	"avatar": "头像",
-	"verified": "是否经过验证（返回类型：布尔值）"
+	"avatar": "头像地址",
+	"verified": "是否已验证（布尔值）",
+	"其他": "参照 注册"
 }
 ```
 ```json
@@ -187,22 +183,12 @@
 ### 修改
 
 - 方法 `PUT`
-- 请求 **需要验证；用户只能设置一次 `realname` 和 `groupname`。**
-```json
-{
-	"username": "用户名",
-	"password": "密码 (SHA1 加密)",
-	"nickname": "昵称",
-	"bio": "简介",
-	"realname": "真实姓名",
-	"groupname": "组织名"
-}
-```
+- 请求 （参照**注册**的请求）**需要验证；用户只能设置一次 `realname` 和 `groupname`**
 - 响应
 ```json
 {
 	"success": true,
-	"token": "若修改了密码则返回"
+	"token": "请求中有新密码则返回新 Token"
 }
 ```
 ```json
@@ -225,6 +211,6 @@
 ```json
 {
 	"success": false,
-	"message": "操作失败"
+	"message": "删除失败"
 }
 ```
