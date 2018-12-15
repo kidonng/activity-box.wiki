@@ -191,6 +191,7 @@
 - 请求 **需要验证；若用户已经过实名验证，无条件忽略 `groupname` 字段。**
 ```json
 {
+	"username": "用户名",
 	"password": "密码 (SHA1 加密)",
 	"nickname": "昵称",
 	"groupname": "组织名",
