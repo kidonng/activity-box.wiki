@@ -20,14 +20,8 @@
 
 ## 后端技术栈
 
-### 软件
-
 - Apache
 - PHP
 - Python/Flask
 - MySQL
-
-### 其他
-
 - Let's Encrypt SSL
-- ~~辣鸡腾讯云~~
