@@ -1,5 +1,4 @@
-- [参考文章](http://www.ruanyifeng.com/blog/2014/05/restful_api.html)
-- 需要验证的操作会附带名为 `Authorization`，值为 Token 的请求头。
+- 需要验证的操作会附带名为 `Authorization`，值为 Token 的请求头，需对比是否与执行操作的用户相符。
 - 错误信息均在响应的 `message` 字段中返回。
 
 ## 活动 `/api/activity`
