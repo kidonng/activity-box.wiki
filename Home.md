@@ -20,7 +20,7 @@
 
 ## 后端技术栈
 
-- Apache
+- Nginx
 - PHP
 - Python/Flask
 - MySQL
