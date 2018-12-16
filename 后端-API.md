@@ -42,10 +42,11 @@
 - 请求 `/api/activity?id=活动 ID`
 - 响应 （参照**发布**的请求）
 
-### 搜索
+### 首页/搜索
 
 - 方法  `GET`
 - 请求
+	- `/api/activity` 首页
 	- `/api/activity?keyword=关键词`
 	- `/api/activity?place=地点`
 	- `/api/activity?keyword=关键词&place=地点`
