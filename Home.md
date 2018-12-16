@@ -20,8 +20,11 @@
 
 ## 后端技术栈
 
-- Nginx
 - PHP
 - Python/Flask
 - MySQL
+
+---
+
+- GitHub Pages
 - Let's Encrypt SSL
