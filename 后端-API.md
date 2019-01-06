@@ -14,7 +14,7 @@
 	"category": "分类名",
 	"place": "活动地点",
 	"time":"发布时间（YY-MM-DD HH:mm）",
-	"descrption": "活动详细描述",
+	"description": "活动详细描述",
 	"images": [
 		"/image1.jpg",
 		"/image2.jpg",
